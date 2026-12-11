@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="120" viewBox="0 0 440 120" role="img" aria-label="Cuebit Systems">
+  <title>Cuebit Systems</title>
+  
+  <g transform="translate(60,60)">
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#0F2A43" stroke-width="2"></circle>
+    <ellipse cx="0" cy="0" rx="40" ry="15" fill="none" stroke="#B9C4CE" stroke-width="1.5"></ellipse>
+    <ellipse cx="0" cy="0" rx="15" ry="40" fill="none" stroke="#17B0A6" stroke-width="2" transform="rotate(-24)"></ellipse>
+    <line x1="0" y1="0" x2="26" y2="-30" stroke="#E0A82E" stroke-width="3" stroke-linecap="round"></line>
+    <circle cx="26" cy="-30" r="5.5" fill="#E0A82E"></circle>
+    <circle cx="0" cy="0" r="3.5" fill="#0F2A43"></circle>
+  </g>
+  
+  <text x="126" y="54" font-family="Inter, Helvetica, Arial, sans-serif" font-size="31" font-weight="600" letter-spacing="1" fill="#101722">CUEBIT</text>
+  <text x="126" y="92" font-family="Inter, Helvetica, Arial, sans-serif" font-size="31" font-weight="400" letter-spacing="1" fill="#17B0A6">SYSTEMS</text>
+</svg>

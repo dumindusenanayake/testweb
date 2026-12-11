@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wattline — Cuebit Systems</title>
+<meta name="description" content="AI-powered energy analytics for manufacturing plants. Specific energy per machine, demand and power factor, live anomaly alerting.">
+<meta property="og:title" content="Wattline — Cuebit Systems">
+<meta property="og:description" content="AI-powered energy analytics for manufacturing plants. Specific energy per machine, demand and power factor, live anomaly alerting.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/cuebit-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<style>body{margin:0}#root{min-height:100vh}</style>
+</head><body><div id="root"></div>
+<script>/* @ds-bundle: {"format":4,"namespace":"CuebitDesignSystem_54f66c","components":[{"name":"Logo","sourcePath":"components/brand/Logo.jsx"},{"name":"MetricCard","sourcePath":"components/cards/MetricCard.jsx"},{"name":"ProductCard","sourcePath":"components/cards/ProductCard.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Chip","sourcePath":"components/core/Chip.jsx"},{"name":"SectionHeading","sourcePath":"components/core/SectionHeading.jsx"},{"name":"Accordion","sourcePath":"components/feedback/Accordion.jsx"},{"name":"SelectField","sourcePath":"components/forms/SelectField.jsx"},{"name":"TextField","sourcePath":"components/forms/TextField.jsx"},{"name":"Footer","sourcePath":"components/navigation/Footer.jsx"},{"name":"NavBar","sourcePath":"components/navigation/NavBar.jsx"}],"sourceHashes":{"components/brand/Logo.jsx":"d9ee7ec955c9","components/cards/MetricCard.jsx":"b814988b96d8","components/cards/ProductCard.jsx":"eaa62316b4e1","components/core/Button.jsx":"411805e3c1a1","components/core/Chip.jsx":"d4d28da97d47","components/core/SectionHeading.jsx":"8dd42d6e9708","components/feedback/Accordion.jsx":"5d658254e2ab","components/forms/SelectField.jsx":"534e10282c80","components/forms/TextField.jsx":"316d82a7dcd4","components/navigation/Footer.jsx":"dbd0674972d1","components/navigation/NavBar.jsx":"6274264b5329","ui_kits/website/site.jsx":"7d2362d90055"},"inlinedExternals":[],"unexposedExports":[]} */
+
+(() => {
+
+const __ds_ns = (window.CuebitDesignSystem_54f66c = window.CuebitDesignSystem_54f66c || {});
+
+const __ds_scope = {};
+
+(__ds_ns.__errors = __ds_ns.__errors || []);
+
+// components/brand/Logo.jsx
+try { (() => {
+const RING = {
+  teal: '#17B0A6',
+  grey: '#B9C4CE',
+  navy: '#0F2A43',
+  amber: '#E0A82E'
+};
+function Logo({
+  variant = 'full-light',
+  height = 48,
+  style
+}) {
+  const dark = variant === 'full-dark';
+  const ink = dark ? '#FDFDFC' : '#101722';
+  const orbit = dark ? '#FDFDFC' : '#0F2A43';
+  const mark = /*#__PURE__*/React.createElement("g", {
+    transform: "translate(60,60)"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "0",
+    cy: "0",
+    r: "40",
+    fill: "none",
+    stroke: orbit,
+    strokeWidth: "2"
+  }), /*#__PURE__*/React.createElement("ellipse", {
+    cx: "0",
+    cy: "0",
+    rx: "40",
+    ry: "15",
+    fill: "none",
+    stroke: RING.grey,
+    strokeWidth: "1.5"
+  }), /*#__PURE__*/React.createElement("ellipse", {
+    cx: "0",
+    cy: "0",
+    rx: "15",
+    ry: "40",
+    fill: "none",
+    stroke: RING.teal,
+    strokeWidth: "2",
+    transform: "rotate(-24)"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "0",
+    y1: "0",
+    x2: "26",
+    y2: "-30",
+    stroke: RING.amber,
+    strokeWidth: "3",
+    strokeLinecap: "round"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "26",
+    cy: "-30",
+    r: "5.5",
+    fill: RING.amber
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "0",
+    cy: "0",
+    r: "3.5",
+    fill: orbit
+  }));
+  if (variant === 'mark') return /*#__PURE__*/React.createElement("svg", {
+    width: height,
+    height: height,
+    viewBox: "0 0 120 120",
+    role: "img",
+    "aria-label": "Cuebit",
+    style: style
+  }, mark);
+  return /*#__PURE__*/React.createElement("svg", {
+    height: height,
+    viewBox: "0 0 440 120",
+    role: "img",
+    "aria-label": "Cuebit Systems",
+    style: style
+  }, mark, /*#__PURE__*/React.createElement("text", {
+    x: "126",
+    y: "54",
+    fontFamily: "Inter, Helvetica, Arial, sans-serif",
+    fontSize: "31",
+    fontWeight: "600",
+    letterSpacing: "1",
+    fill: ink
+  }, "CUEBIT"), /*#__PURE__*/React.createElement("text", {
+    x: "126",
+    y: "92",
+    fontFamily: "Inter, Helvetica, Arial, sans-serif",
+    fontSize: "31",
+    fontWeight: "400",
+    letterSpacing: "1",
+    fill: "#17B0A6"
+  }, "SYSTEMS"));
+}
+Object.assign(__ds_scope, { Logo });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/brand/Logo.jsx", error: String((e && e.message) || e) }); }
+
+// components/cards/MetricCard.jsx
+try { (() => {
+function MetricCard({
+  value,
+  unit,
+  label,
+  accent = 'var(--teal)',
+  onDark,
+  style
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '22px 24px',
+      background: onDark ? 'rgba(255,255,255,.04)' : 'var(--surface-card)',
+      border: `1px solid ${onDark ? 'rgba(255,255,255,.12)' : 'var(--border-card)'}`,
+      borderRadius: 'var(--r-card)',
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "tabular",
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontVariantNumeric: 'tabular-nums',
+      fontSize: 44,
+      fontWeight: 600,
+      letterSpacing: '-0.02em',
+      lineHeight: 1,
+      color: accent
+    }
+  }, value, unit && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 20,
+      fontWeight: 500,
+      marginLeft: 4,
+      color: onDark ? 'var(--grey)' : 'var(--muted)'
+    }
+  }, unit)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      color: onDark ? 'var(--grey)' : 'var(--muted)',
+      marginTop: 10,
+      lineHeight: 1.5
+    }
+  }, label));
+}
+Object.assign(__ds_scope, { MetricCard });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/cards/MetricCard.jsx", error: String((e && e.message) || e) }); }
+
+// components/cards/ProductCard.jsx
+try { (() => {
+const {
+  useState
+} = React;
+function ProductCard({
+  name,
+  status,
+  descriptor,
+  industry,
+  accent = 'var(--teal)',
+  image,
+  caption,
+  href = '#',
+  style
+}) {
+  const [hov, setHov] = useState(false);
+  return /*#__PURE__*/React.createElement("a", {
+    href: href,
+    onMouseEnter: () => setHov(true),
+    onMouseLeave: () => setHov(false),
+    style: {
+      display: 'block',
+      textDecoration: 'none',
+      background: 'var(--surface-card)',
+      border: `1px solid ${hov ? accent : 'var(--border-card)'}`,
+      borderRadius: 'var(--r-card)',
+      overflow: 'hidden',
+      boxShadow: hov ? 'var(--shadow-lift)' : 'var(--shadow-card)',
+      transform: hov ? 'translateY(-2px)' : 'none',
+      transition: 'all var(--dur) var(--ease-out)',
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 4,
+      background: accent
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '22px 24px 0',
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: 12
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: 22,
+      fontWeight: 600,
+      letterSpacing: '-0.02em',
+      color: 'var(--navy)'
+    }
+  }, name), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 15,
+      color: 'var(--muted)',
+      marginTop: 4,
+      lineHeight: 1.45
+    }
+  }, descriptor)), status && /*#__PURE__*/React.createElement(__ds_scope.Chip, {
+    status: status
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '12px 24px 0'
+    }
+  }, industry && /*#__PURE__*/React.createElement(__ds_scope.Chip, null, industry)), image && /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '18px 24px 0'
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: image,
+    alt: `${name} screenshot`,
+    style: {
+      width: '100%',
+      display: 'block',
+      borderRadius: 'var(--r-frame)',
+      border: '1px solid var(--border-card)'
+    }
+  }), caption && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: 'var(--muted)',
+      marginTop: 6
+    }
+  }, caption)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '18px 24px 22px',
+      fontSize: 15,
+      fontWeight: 600,
+      color: hov ? 'var(--teal)' : 'var(--teal-deep)'
+    }
+  }, "Explore →"));
+}
+Object.assign(__ds_scope, { ProductCard });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/cards/ProductCard.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/Button.jsx
+try { (() => {
+const {
+  useState
+} = React;
+const V = {
+  primary: {
+    bg: 'var(--cta)',
+    hover: 'var(--cta-hover)',
+    fg: '#fff',
+    border: 'transparent'
+  },
+  navy: {
+    bg: 'var(--navy)',
+    hover: '#0B2136',
+    fg: '#fff',
+    border: 'transparent'
+  },
+  outline: {
+    bg: 'transparent',
+    hover: 'var(--teal-tint)',
+    fg: 'var(--navy)',
+    border: 'var(--navy)'
+  },
+  ghost: {
+    bg: 'transparent',
+    hover: 'var(--teal-tint)',
+    fg: 'var(--teal-deep)',
+    border: 'transparent'
+  }
+};
+function Button({
+  variant = 'primary',
+  size = 'md',
+  children,
+  href,
+  onClick,
+  disabled,
+  style
+}) {
+  const v = V[variant] || V.primary;
+  const [hov, setHov] = useState(false);
+  const s = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    boxSizing: 'border-box',
+    fontFamily: 'var(--font-sans)',
+    fontWeight: 600,
+    letterSpacing: '-0.01em',
+    fontSize: size === 'lg' ? 17 : size === 'sm' ? 14 : 15,
+    padding: size === 'lg' ? '14px 28px' : size === 'sm' ? '8px 16px' : '11px 22px',
+    borderRadius: 'var(--r-btn)',
+    cursor: disabled ? 'default' : 'pointer',
+    background: hov && !disabled ? v.hover : v.bg,
+    color: variant === 'outline' && hov ? 'var(--navy)' : v.fg,
+    border: `1.5px solid ${v.border === 'transparent' ? 'transparent' : v.border}`,
+    opacity: disabled ? 0.45 : 1,
+    transition: 'background var(--dur) var(--ease-out), color var(--dur) var(--ease-out)',
+    textDecoration: 'none',
+    ...style
+  };
+  const p = {
+    style: s,
+    onMouseEnter: () => setHov(true),
+    onMouseLeave: () => setHov(false),
+    onClick: disabled ? undefined : onClick
+  };
+  return href ? /*#__PURE__*/React.createElement("a", {
+    href: href,
+    ...p
+  }, children) : /*#__PURE__*/React.createElement("button", {
+    disabled: disabled,
+    ...p
+  }, children);
+}
+Object.assign(__ds_scope, { Button });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Button.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/Chip.jsx
+try { (() => {
+const STATUS = {
+  available: {
+    bg: 'var(--status-available-bg)',
+    fg: 'var(--status-available-fg)',
+    border: 'transparent',
+    label: 'Available'
+  },
+  early: {
+    bg: 'transparent',
+    fg: 'var(--status-early-fg)',
+    border: 'var(--status-early-border)',
+    label: 'Early access'
+  },
+  pilot: {
+    bg: 'transparent',
+    fg: 'var(--status-pilot-fg)',
+    border: 'var(--status-pilot-border)',
+    label: 'In pilot'
+  },
+  design: {
+    bg: 'transparent',
+    fg: 'var(--status-design-fg)',
+    border: 'var(--status-design-border)',
+    label: 'In design'
+  }
+};
+function Chip({
+  status,
+  children,
+  color,
+  style
+}) {
+  const s = status ? STATUS[status] : null;
+  const base = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 6,
+    fontFamily: 'var(--font-sans)',
+    fontSize: 12,
+    fontWeight: 600,
+    letterSpacing: '0.02em',
+    padding: '4px 12px',
+    borderRadius: 'var(--r-chip)',
+    whiteSpace: 'nowrap'
+  };
+  if (s) return /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...base,
+      background: s.bg,
+      color: s.fg,
+      border: `1.5px solid ${s.border === 'transparent' ? s.bg : s.border}`,
+      ...style
+    }
+  }, children || s.label);
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...base,
+      background: 'var(--teal-tint)',
+      color: color || 'var(--teal-deep)',
+      border: '1.5px solid transparent',
+      ...style
+    }
+  }, children);
+}
+Object.assign(__ds_scope, { Chip });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Chip.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/SectionHeading.jsx
+try { (() => {
+function SectionHeading({
+  eyebrow,
+  title,
+  body,
+  align = 'left',
+  onDark,
+  style
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 720,
+      margin: align === 'center' ? '0 auto' : 0,
+      textAlign: align,
+      ...style
+    }
+  }, eyebrow && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: 13,
+      fontWeight: 600,
+      letterSpacing: '0.08em',
+      textTransform: 'uppercase',
+      color: onDark ? 'var(--teal)' : 'var(--teal-deep)',
+      marginBottom: 12
+    }
+  }, eyebrow), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontSize: 'var(--fs-h2)',
+      color: onDark ? 'var(--paper)' : 'var(--navy)'
+    }
+  }, title), body && /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 'var(--fs-lead)',
+      color: onDark ? 'var(--grey)' : 'var(--muted)',
+      lineHeight: 1.55,
+      margin: '14px 0 0',
+      maxWidth: 'var(--measure)'
+    }
+  }, body));
+}
+Object.assign(__ds_scope, { SectionHeading });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/SectionHeading.jsx", error: String((e && e.message) || e) }); }
+
+// components/feedback/Accordion.jsx
+try { (() => {
+const {
+  useState
+} = React;
+function Accordion({
+  items = [],
+  style
+}) {
+  const [open, setOpen] = useState(0);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: '1px solid var(--border-card)',
+      ...style
+    }
+  }, items.map((it, i) => {
+    const isOpen = open === i;
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: {
+        borderBottom: '1px solid var(--border-card)'
+      }
+    }, /*#__PURE__*/React.createElement("button", {
+      onClick: () => setOpen(isOpen ? -1 : i),
+      "aria-expanded": isOpen,
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 16,
+        width: '100%',
+        textAlign: 'left',
+        background: 'none',
+        border: 'none',
+        cursor: 'pointer',
+        padding: '18px 4px',
+        fontFamily: 'var(--font-sans)',
+        fontSize: 16,
+        fontWeight: 600,
+        color: 'var(--navy)'
+      }
+    }, it.q, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 20,
+        fontWeight: 400,
+        color: 'var(--teal-deep)',
+        flexShrink: 0,
+        transform: isOpen ? 'rotate(45deg)' : 'none',
+        transition: 'transform var(--dur) var(--ease-out)'
+      }
+    }, "+")), /*#__PURE__*/React.createElement("div", {
+      style: {
+        overflow: 'hidden',
+        maxHeight: isOpen ? 400 : 0,
+        transition: 'max-height var(--dur) var(--ease-out)'
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: '0 4px 18px',
+        fontSize: 15,
+        lineHeight: 1.6,
+        color: 'var(--muted)',
+        maxWidth: 'var(--measure)'
+      }
+    }, it.a)));
+  }));
+}
+Object.assign(__ds_scope, { Accordion });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/Accordion.jsx", error: String((e && e.message) || e) }); }
+
+// components/forms/SelectField.jsx
+try { (() => {
+const {
+  useState
+} = React;
+const ctl = {
+  width: '100%',
+  boxSizing: 'border-box',
+  fontFamily: 'var(--font-sans)',
+  fontSize: 15,
+  color: 'var(--ink)',
+  background: 'var(--white)',
+  border: '1.5px solid var(--border-card)',
+  borderRadius: 'var(--r-btn)',
+  padding: '11px 14px',
+  outline: 'none',
+  transition: 'border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out)'
+};
+const focusStyle = {
+  borderColor: 'var(--teal)',
+  boxShadow: '0 0 0 3px rgba(23,176,166,.18)'
+};
+function SelectField({
+  label,
+  required,
+  error,
+  hint,
+  options = [],
+  value,
+  onChange,
+  placeholder,
+  style
+}) {
+  const [f, setF] = useState(false);
+  return /*#__PURE__*/React.createElement("div", {
+    style: style
+  }, label && /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: 'block',
+      fontSize: 13,
+      fontWeight: 600,
+      color: 'var(--navy)',
+      marginBottom: 6
+    }
+  }, label, required && /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'var(--amber)'
+    }
+  }, " *")), /*#__PURE__*/React.createElement("select", {
+    value: value,
+    onChange: onChange,
+    onFocus: () => setF(true),
+    onBlur: () => setF(false),
+    style: {
+      ...ctl,
+      ...(f ? focusStyle : {}),
+      ...(error ? {
+        borderColor: '#B4232A'
+      } : {}),
+      cursor: 'pointer',
+      appearance: 'none',
+      backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\'%3E%3Cpath d=\'M1 1l5 5 5-5\' stroke=\'%235A6B7C\' stroke-width=\'1.8\' fill=\'none\' stroke-linecap=\'round\'/%3E%3C/svg%3E")',
+      backgroundRepeat: 'no-repeat',
+      backgroundPosition: 'right 14px center'
+    }
+  }, placeholder && /*#__PURE__*/React.createElement("option", {
+    value: ""
+  }, placeholder), options.map(o => /*#__PURE__*/React.createElement("option", {
+    key: o,
+    value: o
+  }, o))), (error || hint) && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12.5,
+      marginTop: 5,
+      color: error ? '#B4232A' : 'var(--muted)'
+    }
+  }, error || hint));
+}
+Object.assign(__ds_scope, { SelectField });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/SelectField.jsx", error: String((e && e.message) || e) }); }
+
+// components/forms/TextField.jsx
+try { (() => {
+const {
+  useState
+} = React;
+const ctl = {
+  width: '100%',
+  boxSizing: 'border-box',
+  fontFamily: 'var(--font-sans)',
+  fontSize: 15,
+  color: 'var(--ink)',
+  background: 'var(--white)',
+  border: '1.5px solid var(--border-card)',
+  borderRadius: 'var(--r-btn)',
+  padding: '11px 14px',
+  outline: 'none',
+  transition: 'border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out)'
+};
+const focusStyle = {
+  borderColor: 'var(--teal)',
+  boxShadow: '0 0 0 3px rgba(23,176,166,.18)'
+};
+function Label({
+  children,
+  required
+}) {
+  return /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: 'block',
+      fontSize: 13,
+      fontWeight: 600,
+      color: 'var(--navy)',
+      marginBottom: 6
+    }
+  }, children, required && /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'var(--amber)'
+    }
+  }, " *"));
+}
+function Hint({
+  error,
+  hint
+}) {
+  return error || hint ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12.5,
+      marginTop: 5,
+      color: error ? '#B4232A' : 'var(--muted)'
+    }
+  }, error || hint) : null;
+}
+function TextField({
+  label,
+  required,
+  error,
+  hint,
+  type = 'text',
+  placeholder,
+  value,
+  onChange,
+  rows,
+  style
+}) {
+  const [f, setF] = useState(false);
+  const s = {
+    ...ctl,
+    ...(f ? focusStyle : {}),
+    ...(error ? {
+      borderColor: '#B4232A'
+    } : {})
+  };
+  const common = {
+    placeholder,
+    value,
+    onChange,
+    onFocus: () => setF(true),
+    onBlur: () => setF(false),
+    style: s
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: style
+  }, label && /*#__PURE__*/React.createElement(Label, {
+    required: required
+  }, label), rows ? /*#__PURE__*/React.createElement("textarea", {
+    rows: rows,
+    ...common
+  }) : /*#__PURE__*/React.createElement("input", {
+    type: type,
+    ...common
+  }), /*#__PURE__*/React.createElement(Hint, {
+    error: error,
+    hint: hint
+  }));
+}
+Object.assign(__ds_scope, { TextField });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/TextField.jsx", error: String((e && e.message) || e) }); }
+
+// components/navigation/Footer.jsx
+try { (() => {
+const COLS = [{
+  h: 'Products',
+  links: ['DocketFlow', 'Wattline', 'Resona', 'Kayeli', 'Second Brain', 'Residio']
+}, {
+  h: 'Company',
+  links: ['Consulting & Education', 'Team', 'Contact', 'Privacy']
+}];
+function Footer({
+  links = {},
+  style
+}) {
+  const a = {
+    fontSize: 14,
+    color: 'var(--grey)',
+    textDecoration: 'none',
+    display: 'block',
+    padding: '4px 0'
+  };
+  return /*#__PURE__*/React.createElement("footer", {
+    style: {
+      background: 'var(--navy)',
+      color: 'var(--paper)',
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 'var(--content-max)',
+      margin: '0 auto',
+      padding: '64px 20px 40px',
+      display: 'grid',
+      gridTemplateColumns: '2fr 1fr 1fr 1.4fr',
+      gap: 40
+    },
+    className: "r-foot"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(__ds_scope.Logo, {
+    variant: "full-dark",
+    height: 40,
+    style: {
+      width: 316,
+      height: 89,
+      maxWidth: '70vw'
+    }
+  }), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 14,
+      color: 'var(--grey)',
+      lineHeight: 1.6,
+      margin: '18px 0 0',
+      maxWidth: 280
+    }
+  }, "AI transformation & Analytics")), COLS.map(c => /*#__PURE__*/React.createElement("div", {
+    key: c.h
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      fontWeight: 600,
+      letterSpacing: '0.08em',
+      textTransform: 'uppercase',
+      color: 'var(--teal)',
+      marginBottom: 14
+    }
+  }, c.h), c.links.map(l => /*#__PURE__*/React.createElement("a", {
+    key: l,
+    href: links[l] || '#',
+    style: a,
+    onMouseEnter: e => e.currentTarget.style.color = 'var(--paper)',
+    onMouseLeave: e => e.currentTarget.style.color = 'var(--grey)'
+  }, l)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      fontWeight: 600,
+      letterSpacing: '0.08em',
+      textTransform: 'uppercase',
+      color: 'var(--teal)',
+      marginBottom: 14
+    }
+  }, "Contact"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      color: 'var(--grey)',
+      lineHeight: 1.8
+    }
+  }, "Cuebit Systems (Pvt) Ltd", /*#__PURE__*/React.createElement("br", null), "116/10 Wattegedara Road,", /*#__PURE__*/React.createElement("br", null), "Maharagama, Sri Lanka 10280", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("a", {
+    href: "mailto:dumindu@cuebitsystems.com",
+    style: {
+      ...a,
+      padding: 0,
+      marginTop: 8,
+      color: 'var(--grey)'
+    }
+  }, "dumindu@cuebitsystems.com"), /*#__PURE__*/React.createElement("a", {
+    href: "#",
+    style: {
+      ...a,
+      padding: 0,
+      color: 'var(--grey)'
+    }
+  }, "LinkedIn")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: '1px solid rgba(255,255,255,.1)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 'var(--content-max)',
+      margin: '0 auto',
+      padding: '18px 24px',
+      fontSize: 13,
+      color: 'var(--muted)'
+    }
+  }, "© 2026 Cuebit Systems (Pvt) Ltd")));
+}
+Object.assign(__ds_scope, { Footer });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/Footer.jsx", error: String((e && e.message) || e) }); }
+
+// components/navigation/NavBar.jsx
+try { (() => {
+const {
+  useState
+} = React;
+const PRODUCTS = [{
+  name: 'DocketFlow',
+  desc: 'Onsite workflow for surveyors',
+  tag: 'Surveying',
+  status: 'available',
+  href: 'docketflow.html'
+}, {
+  name: 'Wattline',
+  desc: 'Energy analytics for plants',
+  tag: 'Manufacturing',
+  status: 'early',
+  href: 'wattline.html'
+}, {
+  name: 'Resona',
+  desc: 'Review intelligence for hospitality',
+  tag: 'Travel & leisure',
+  status: 'pilot',
+  href: 'resona.html'
+}, {
+  name: 'Kayeli',
+  desc: 'AI e-commerce assistant',
+  tag: 'Any online business',
+  status: 'available',
+  href: 'kayeli.html'
+}, {
+  name: 'Second Brain',
+  desc: 'Corporate knowledge & feedback hub',
+  tag: 'Any industry',
+  status: 'design',
+  href: 'secondbrain.html'
+}, {
+  name: 'Residio',
+  desc: 'Apartment management system',
+  tag: 'Real estate',
+  status: 'early',
+  href: 'residio.html'
+}];
+function NavLink({
+  children,
+  href = '#',
+  active
+}) {
+  const [h, setH] = useState(false);
+  return /*#__PURE__*/React.createElement("a", {
+    href: href,
+    onMouseEnter: () => setH(true),
+    onMouseLeave: () => setH(false),
+    style: {
+      fontSize: 15,
+      fontWeight: 500,
+      whiteSpace: 'nowrap',
+      color: active || h ? 'var(--teal-deep)' : 'var(--ink)',
+      padding: '8px 2px',
+      textDecoration: 'none',
+      transition: 'color var(--dur) var(--ease-out)'
+    }
+  }, children);
+}
+function NavBar({
+  active,
+  products = PRODUCTS,
+  links = {},
+  onDemo,
+  style
+}) {
+  const [open, setOpen] = useState(false);
+  const [mob, setMob] = useState(false);
+  return /*#__PURE__*/React.createElement("header", {
+    style: {
+      background: 'var(--paper)',
+      borderBottom: '1px solid var(--border-card)',
+      position: 'relative',
+      zIndex: 50,
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 'var(--content-max)',
+      margin: '0 auto',
+      padding: '0 20px',
+      minHeight: 88,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 36
+    }
+  }, /*#__PURE__*/React.createElement("a", {
+    href: links.home || '#',
+    style: {
+      display: 'flex',
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(__ds_scope.Logo, {
+    height: 40,
+    style: {
+      width: 272,
+      height: 80,
+      maxWidth: '56vw'
+    }
+  })), /*#__PURE__*/React.createElement("nav", {
+    className: "r-navlinks",
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 28,
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    onMouseEnter: () => setOpen(true),
+    onMouseLeave: () => setOpen(false),
+    style: {
+      position: 'relative',
+      whiteSpace: 'nowrap'
+    }
+  }, /*#__PURE__*/React.createElement(NavLink, {
+    active: active === 'products'
+  }, "Products ▾"), open && /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      top: '100%',
+      left: -12,
+      paddingTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--white)',
+      border: '1px solid var(--border-card)',
+      borderRadius: 'var(--r-card)',
+      boxShadow: 'var(--shadow-lift)',
+      padding: 8,
+      width: 380
+    }
+  }, products.map(p => /*#__PURE__*/React.createElement("a", {
+    key: p.name,
+    href: p.href || '#',
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr auto',
+      gap: '2px 12px',
+      padding: '10px 12px',
+      borderRadius: 8,
+      textDecoration: 'none'
+    },
+    onMouseEnter: e => e.currentTarget.style.background = 'var(--teal-tint)',
+    onMouseLeave: e => e.currentTarget.style.background = 'transparent'
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 15,
+      fontWeight: 600,
+      color: 'var(--navy)'
+    }
+  }, p.name, " ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12,
+      fontWeight: 500,
+      color: 'var(--muted)',
+      marginLeft: 6
+    }
+  }, p.tag)), /*#__PURE__*/React.createElement(__ds_scope.Chip, {
+    status: p.status,
+    style: {
+      alignSelf: 'center'
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: 'var(--muted)'
+    }
+  }, p.desc)))))), /*#__PURE__*/React.createElement(NavLink, {
+    href: links.services,
+    active: active === 'services'
+  }, "Consulting & Education"), /*#__PURE__*/React.createElement(NavLink, {
+    href: links.about,
+    active: active === 'about'
+  }, "Team"), /*#__PURE__*/React.createElement(NavLink, {
+    href: links.contact,
+    active: active === 'contact'
+  }, "Contact")), /*#__PURE__*/React.createElement("span", {
+    className: "r-nav-cta",
+    style: {
+      marginLeft: 'auto'
+    }
+  }, /*#__PURE__*/React.createElement(__ds_scope.Button, {
+    size: "sm",
+    href: links.demo,
+    onClick: onDemo,
+    style: {
+      whiteSpace: 'nowrap',
+      flexShrink: 0
+    }
+  }, "Book a demo")), /*#__PURE__*/React.createElement("button", {
+    className: "r-burger",
+    "aria-label": "Menu",
+    "aria-expanded": mob,
+    onClick: () => setMob(!mob),
+    style: {
+      marginLeft: 'auto',
+      flexShrink: 0,
+      width: 44,
+      height: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexDirection: 'column',
+      gap: 5,
+      background: 'none',
+      border: '1px solid var(--border-card)',
+      borderRadius: 8,
+      cursor: 'pointer'
+    }
+  }, [0, 1, 2].map(i => /*#__PURE__*/React.createElement("i", {
+    key: i,
+    style: {
+      display: 'block',
+      width: 18,
+      height: 2,
+      borderRadius: 2,
+      background: 'var(--navy)'
+    }
+  })))), mob && /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: '1px solid var(--border-card)',
+      background: 'var(--white)',
+      padding: '8px 20px 20px'
+    }
+  }, products.map(p => /*#__PURE__*/React.createElement("a", {
+    key: p.name,
+    href: p.href || '#',
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: 12,
+      padding: '12px 0',
+      borderBottom: '1px solid var(--border-card)',
+      textDecoration: 'none'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 15,
+      fontWeight: 600,
+      color: 'var(--navy)'
+    }
+  }, p.name), /*#__PURE__*/React.createElement(__ds_scope.Chip, {
+    status: p.status
+  }))), [[links.services || 'services.html', 'Consulting & Education'], [links.about || 'about.html', 'Team'], [links.contact || 'contact.html', 'Contact']].map(([h, l]) => /*#__PURE__*/React.createElement("a", {
+    key: l,
+    href: h,
+    style: {
+      display: 'block',
+      padding: '12px 0',
+      borderBottom: '1px solid var(--border-card)',
+      fontSize: 15,
+      fontWeight: 600,
+      color: 'var(--navy)',
+      textDecoration: 'none'
+    }
+  }, l)), /*#__PURE__*/React.createElement(__ds_scope.Button, {
+    size: "md",
+    href: links.demo || 'contact.html',
+    style: {
+      marginTop: 16,
+      width: '100%'
+    }
+  }, "Book a demo")));
+}
+Object.assign(__ds_scope, { NavBar });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/NavBar.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/website/site.jsx
+try { (() => {
+const SITE = {
+  home: 'index.html',
+  services: 'services.html',
+  about: 'about.html',
+  contact: 'contact.html',
+  demo: 'contact.html'
+};
+const NAV_PRODUCTS = [{
+  name: 'DocketFlow',
+  desc: 'Onsite workflow for surveyors',
+  tag: 'Surveying',
+  status: 'available',
+  href: 'docketflow.html'
+}, {
+  name: 'Wattline',
+  desc: 'Energy analytics for plants',
+  tag: 'Manufacturing',
+  status: 'early',
+  href: 'wattline.html'
+}, {
+  name: 'Resona',
+  desc: 'Review intelligence for hospitality',
+  tag: 'Travel & leisure',
+  status: 'pilot',
+  href: 'resona.html'
+}, {
+  name: 'Kayeli',
+  desc: 'AI e-commerce assistant',
+  tag: 'Any online business',
+  status: 'available',
+  href: 'kayeli.html'
+}, {
+  name: 'Second Brain',
+  desc: 'Corporate knowledge & feedback hub',
+  tag: 'Any industry',
+  status: 'design',
+  href: 'secondbrain.html'
+}, {
+  name: 'Residio',
+  desc: 'Apartment management system',
+  tag: 'Real estate',
+  status: 'early',
+  href: 'residio.html'
+}];
+const FOOTER_LINKS = {
+  DocketFlow: 'docketflow.html',
+  Wattline: 'wattline.html',
+  Resona: 'resona.html',
+  Kayeli: 'kayeli.html',
+  'Second Brain': 'secondbrain.html',
+  Residio: 'residio.html',
+  'Consulting & Education': 'services.html',
+  Team: 'about.html',
+  Contact: 'contact.html',
+  Privacy: '#'
+};
+const wrap = {
+  maxWidth: 'var(--content-max)',
+  margin: '0 auto',
+  padding: '0 20px'
+};
+const DS = window.CuebitDesignSystem_54f66c;
+function Page({
+  active,
+  children
+}) {
+  const {
+    NavBar,
+    Footer
+  } = DS;
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(NavBar, {
+    active: active,
+    products: NAV_PRODUCTS,
+    links: SITE
+  }), children, /*#__PURE__*/React.createElement(Footer, {
+    links: FOOTER_LINKS
+  }));
+}
+function Frame({
+  src,
+  alt,
+  caption,
+  label,
+  accent = 'var(--teal)',
+  style
+}) {
+  return /*#__PURE__*/React.createElement("figure", {
+    style: {
+      margin: 0,
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderRadius: 'var(--r-frame)',
+      border: '1px solid var(--border-card)',
+      overflow: 'hidden',
+      background: '#fff',
+      boxShadow: 'var(--shadow-card)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--navy)',
+      height: 24,
+      display: 'flex',
+      gap: 5,
+      alignItems: 'center',
+      padding: '0 12px'
+    }
+  }, /*#__PURE__*/React.createElement("i", {
+    style: {
+      width: 7,
+      height: 7,
+      borderRadius: 99,
+      background: '#5A6B7C'
+    }
+  }), /*#__PURE__*/React.createElement("i", {
+    style: {
+      width: 7,
+      height: 7,
+      borderRadius: 99,
+      background: '#5A6B7C'
+    }
+  }), /*#__PURE__*/React.createElement("i", {
+    style: {
+      width: 7,
+      height: 7,
+      borderRadius: 99,
+      background: '#5A6B7C'
+    }
+  })), src ? /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: alt || '',
+    style: {
+      width: '100%',
+      display: 'block'
+    }
+  }) : /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 220,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: 13,
+      color: 'var(--muted)',
+      background: `linear-gradient(160deg,#fff 55%, ${accent}18)`,
+      textAlign: 'center',
+      padding: '0 24px'
+    }
+  }, label || 'Screenshot to come')), caption && /*#__PURE__*/React.createElement("figcaption", {
+    style: {
+      fontSize: 12.5,
+      color: 'var(--muted)',
+      marginTop: 8
+    }
+  }, caption));
+}
+function Phone({
+  children,
+  caption,
+  style
+}) {
+  return /*#__PURE__*/React.createElement("figure", {
+    style: {
+      margin: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "r-phone",
+    style: {
+      width: 320,
+      borderRadius: 34,
+      border: '1.5px solid var(--border-card)',
+      background: '#fff',
+      padding: 10,
+      boxShadow: 'var(--shadow-card)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderRadius: 26,
+      overflow: 'hidden',
+      border: '1px solid var(--border-card)'
+    }
+  }, children)), caption && /*#__PURE__*/React.createElement("figcaption", {
+    style: {
+      fontSize: 12.5,
+      color: 'var(--muted)',
+      marginTop: 8
+    }
+  }, caption));
+}
+function ProductPage({
+  cfg
+}) {
+  const {
+    Button,
+    Chip,
+    SectionHeading,
+    MetricCard,
+    Accordion
+  } = DS;
+  return /*#__PURE__*/React.createElement(Page, {
+    active: "products"
+  }, /*#__PURE__*/React.createElement("section", {
+    style: {
+      background: 'var(--navy)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "r-band",
+    style: {
+      ...wrap,
+      padding: '72px 20px 64px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      marginBottom: 22
+    }
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "index.html#products",
+    style: {
+      color: 'var(--grey)'
+    }
+  }, "Products"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'var(--muted)'
+    }
+  }, " / ", cfg.name)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 16,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontSize: 'var(--fs-h1)',
+      color: 'var(--paper)'
+    }
+  }, cfg.name), /*#__PURE__*/React.createElement(Chip, {
+    status: cfg.status,
+    style: cfg.status === 'available' ? {
+      border: '1.5px solid rgba(255,255,255,.45)'
+    } : {
+      background: 'rgba(255,255,255,.06)'
+    }
+  })), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 'var(--fs-lead)',
+      color: 'var(--grey)',
+      margin: '14px 0 10px',
+      maxWidth: '44ch'
+    }
+  }, cfg.descriptor), /*#__PURE__*/React.createElement(Chip, null, cfg.industry), /*#__PURE__*/React.createElement("div", {
+    className: "r-cta-row",
+    style: {
+      marginTop: 28,
+      display: 'flex',
+      gap: 12,
+      alignItems: 'center',
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    size: "lg",
+    href: "contact.html"
+  }, cfg.cta), cfg.ctaNote && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13.5,
+      color: 'var(--grey)',
+      maxWidth: '38ch'
+    }
+  }, cfg.ctaNote)), cfg.hero && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 44,
+      marginBottom: -140
+    }
+  }, cfg.hero))), cfg.hero && /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 150
+    }
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "The problem",
+    title: cfg.problemTitle
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-3",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      gap: 20,
+      marginTop: 32
+    }
+  }, cfg.problems.map(p => /*#__PURE__*/React.createElement("div", {
+    key: p,
+    style: {
+      background: 'var(--teal-tint)',
+      borderRadius: 'var(--r-card)',
+      padding: '20px 22px',
+      fontSize: 16,
+      fontWeight: 600,
+      color: 'var(--teal-deep)',
+      lineHeight: 1.45
+    }
+  }, p)))), /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "What it does",
+    title: cfg.featuresTitle
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gap: 56,
+      marginTop: 44
+    }
+  }, cfg.features.map((f, i) => /*#__PURE__*/React.createElement("div", {
+    key: f.t,
+    className: "r-feat",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1.2fr',
+      gap: 48,
+      alignItems: 'center',
+      direction: i % 2 ? 'rtl' : 'ltr'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      direction: 'ltr'
+    }
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontSize: 'var(--fs-h3)'
+    }
+  }, f.t), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 16,
+      color: 'var(--muted)',
+      lineHeight: 1.6,
+      margin: '10px 0 0',
+      maxWidth: '40ch'
+    }
+  }, f.d)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      direction: 'ltr'
+    }
+  }, f.visual))))), cfg.steps && /*#__PURE__*/React.createElement("section", {
+    style: {
+      background: 'var(--teal-tint)',
+      marginTop: 88
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "r-band",
+    style: {
+      ...wrap,
+      padding: '72px 20px'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: cfg.stepsEyebrow || 'See it work',
+    title: cfg.stepsTitle
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-4",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: `repeat(${cfg.steps.length},1fr)`,
+      gap: 20,
+      marginTop: 36
+    }
+  }, cfg.steps.map((s, i) => /*#__PURE__*/React.createElement("div", {
+    key: s.t,
+    style: {
+      background: '#fff',
+      border: '1px solid var(--border-card)',
+      borderRadius: 'var(--r-card)',
+      padding: '20px 22px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 30,
+      height: 30,
+      borderRadius: 99,
+      background: 'var(--navy)',
+      color: '#fff',
+      fontWeight: 600,
+      fontSize: 14,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: 12
+    }
+  }, i + 1), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 15.5,
+      fontWeight: 600,
+      color: 'var(--navy)'
+    }
+  }, s.t), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      color: 'var(--muted)',
+      lineHeight: 1.55,
+      marginTop: 6
+    }
+  }, s.d)))))), cfg.outcomes && /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "Outcomes",
+    title: cfg.outcomesTitle
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-3",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      gap: 20,
+      marginTop: 32
+    }
+  }, cfg.outcomes.map(o => /*#__PURE__*/React.createElement(MetricCard, {
+    key: o.label,
+    value: o.value,
+    unit: o.unit,
+    label: o.label,
+    accent: cfg.accent
+  })))), /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "Who it's for",
+    title: cfg.whoTitle || 'Built for'
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-3",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: `repeat(${cfg.who.length},1fr)`,
+      gap: 20,
+      marginTop: 32
+    }
+  }, cfg.who.map(w => /*#__PURE__*/React.createElement("div", {
+    key: w.t,
+    style: {
+      border: '1px solid var(--border-card)',
+      borderRadius: 'var(--r-card)',
+      padding: '22px 24px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 16,
+      fontWeight: 600,
+      color: 'var(--navy)'
+    }
+  }, w.t), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14.5,
+      color: 'var(--muted)',
+      lineHeight: 1.55,
+      marginTop: 6
+    }
+  }, w.d))))), cfg.allFeatures && /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "Everything included",
+    title: cfg.allFeaturesTitle || 'Full feature list'
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-3",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      gap: 20,
+      marginTop: 32
+    }
+  }, cfg.allFeatures.map(g => /*#__PURE__*/React.createElement("div", {
+    key: g.t,
+    style: {
+      border: '1px solid var(--border-card)',
+      borderRadius: 'var(--r-card)',
+      padding: '22px 24px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 16,
+      fontWeight: 600,
+      color: 'var(--navy)'
+    }
+  }, g.t), /*#__PURE__*/React.createElement("ul", {
+    style: {
+      margin: '10px 0 0',
+      padding: '0 0 0 18px',
+      fontSize: 14.5,
+      color: 'var(--muted)',
+      lineHeight: 1.7
+    }
+  }, g.items.map(x => /*#__PURE__*/React.createElement("li", {
+    key: x
+  }, x))))))), cfg.integrations && /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '72px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "r-wrapchips",
+    style: {
+      display: 'flex',
+      gap: 28,
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      borderTop: '1px solid var(--border-card)',
+      paddingTop: 28
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12,
+      fontWeight: 600,
+      letterSpacing: '0.08em',
+      textTransform: 'uppercase',
+      color: 'var(--muted)'
+    }
+  }, "Connects to"), cfg.integrations.map(n => /*#__PURE__*/React.createElement("span", {
+    key: n,
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: 15,
+      color: 'var(--ink)'
+    }
+  }, n)))), cfg.faq && /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0',
+      maxWidth: 820
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "FAQ",
+    title: "Common questions"
+  }), /*#__PURE__*/React.createElement(Accordion, {
+    items: cfg.faq,
+    style: {
+      marginTop: 28
+    }
+  })), /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--navy)',
+      borderRadius: 'var(--r-card)',
+      padding: '56px 24px',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontSize: 'var(--fs-h2)',
+      color: 'var(--paper)'
+    }
+  }, cfg.ctaBand), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 24
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    size: "lg",
+    href: "contact.html"
+  }, cfg.cta)))), /*#__PURE__*/React.createElement("section", {
+    style: {
+      background: 'var(--teal-tint)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...wrap,
+      padding: '26px 20px',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 16,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 16,
+      color: 'var(--teal-deep)'
+    }
+  }, cfg.exit), /*#__PURE__*/React.createElement("a", {
+    href: "services.html",
+    style: {
+      fontWeight: 600,
+      fontSize: 15
+    }
+  }, "Work with us →"))));
+}
+Object.assign(window, {
+  SITE,
+  NAV_PRODUCTS,
+  FOOTER_LINKS,
+  wrap,
+  Page,
+  Frame,
+  Phone,
+  ProductPage
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/website/site.jsx", error: String((e && e.message) || e) }); }
+
+__ds_ns.Logo = __ds_scope.Logo;
+
+__ds_ns.MetricCard = __ds_scope.MetricCard;
+
+__ds_ns.ProductCard = __ds_scope.ProductCard;
+
+__ds_ns.Button = __ds_scope.Button;
+
+__ds_ns.Chip = __ds_scope.Chip;
+
+__ds_ns.SectionHeading = __ds_scope.SectionHeading;
+
+__ds_ns.Accordion = __ds_scope.Accordion;
+
+__ds_ns.SelectField = __ds_scope.SelectField;
+
+__ds_ns.TextField = __ds_scope.TextField;
+
+__ds_ns.Footer = __ds_scope.Footer;
+
+__ds_ns.NavBar = __ds_scope.NavBar;
+
+})();
+</script>
+<script>(function(){const SITE = {
+  home: 'index.html',
+  services: 'services.html',
+  about: 'about.html',
+  contact: 'contact.html',
+  demo: 'contact.html'
+};
+const NAV_PRODUCTS = [{
+  name: 'DocketFlow',
+  desc: 'Onsite workflow for surveyors',
+  tag: 'Surveying',
+  status: 'available',
+  href: 'docketflow.html'
+}, {
+  name: 'Wattline',
+  desc: 'Energy analytics for plants',
+  tag: 'Manufacturing',
+  status: 'early',
+  href: 'wattline.html'
+}, {
+  name: 'Resona',
+  desc: 'Review intelligence for hospitality',
+  tag: 'Travel & leisure',
+  status: 'pilot',
+  href: 'resona.html'
+}, {
+  name: 'Kayeli',
+  desc: 'AI e-commerce assistant',
+  tag: 'Any online business',
+  status: 'available',
+  href: 'kayeli.html'
+}, {
+  name: 'Second Brain',
+  desc: 'Corporate knowledge & feedback hub',
+  tag: 'Any industry',
+  status: 'design',
+  href: 'secondbrain.html'
+}, {
+  name: 'Residio',
+  desc: 'Apartment management system',
+  tag: 'Real estate',
+  status: 'early',
+  href: 'residio.html'
+}];
+const FOOTER_LINKS = {
+  DocketFlow: 'docketflow.html',
+  Wattline: 'wattline.html',
+  Resona: 'resona.html',
+  Kayeli: 'kayeli.html',
+  'Second Brain': 'secondbrain.html',
+  Residio: 'residio.html',
+  'Consulting & Education': 'services.html',
+  Team: 'about.html',
+  Contact: 'contact.html',
+  Privacy: '#'
+};
+const wrap = {
+  maxWidth: 'var(--content-max)',
+  margin: '0 auto',
+  padding: '0 20px'
+};
+const DS = window.CuebitDesignSystem_54f66c;
+function Page({
+  active,
+  children
+}) {
+  const {
+    NavBar,
+    Footer
+  } = DS;
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(NavBar, {
+    active: active,
+    products: NAV_PRODUCTS,
+    links: SITE
+  }), children, /*#__PURE__*/React.createElement(Footer, {
+    links: FOOTER_LINKS
+  }));
+}
+function Frame({
+  src,
+  alt,
+  caption,
+  label,
+  accent = 'var(--teal)',
+  style
+}) {
+  return /*#__PURE__*/React.createElement("figure", {
+    style: {
+      margin: 0,
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderRadius: 'var(--r-frame)',
+      border: '1px solid var(--border-card)',
+      overflow: 'hidden',
+      background: '#fff',
+      boxShadow: 'var(--shadow-card)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--navy)',
+      height: 24,
+      display: 'flex',
+      gap: 5,
+      alignItems: 'center',
+      padding: '0 12px'
+    }
+  }, /*#__PURE__*/React.createElement("i", {
+    style: {
+      width: 7,
+      height: 7,
+      borderRadius: 99,
+      background: '#5A6B7C'
+    }
+  }), /*#__PURE__*/React.createElement("i", {
+    style: {
+      width: 7,
+      height: 7,
+      borderRadius: 99,
+      background: '#5A6B7C'
+    }
+  }), /*#__PURE__*/React.createElement("i", {
+    style: {
+      width: 7,
+      height: 7,
+      borderRadius: 99,
+      background: '#5A6B7C'
+    }
+  })), src ? /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: alt || '',
+    style: {
+      width: '100%',
+      display: 'block'
+    }
+  }) : /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 220,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: 13,
+      color: 'var(--muted)',
+      background: `linear-gradient(160deg,#fff 55%, ${accent}18)`,
+      textAlign: 'center',
+      padding: '0 24px'
+    }
+  }, label || 'Screenshot to come')), caption && /*#__PURE__*/React.createElement("figcaption", {
+    style: {
+      fontSize: 12.5,
+      color: 'var(--muted)',
+      marginTop: 8
+    }
+  }, caption));
+}
+function Phone({
+  children,
+  caption,
+  style
+}) {
+  return /*#__PURE__*/React.createElement("figure", {
+    style: {
+      margin: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "r-phone",
+    style: {
+      width: 320,
+      borderRadius: 34,
+      border: '1.5px solid var(--border-card)',
+      background: '#fff',
+      padding: 10,
+      boxShadow: 'var(--shadow-card)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderRadius: 26,
+      overflow: 'hidden',
+      border: '1px solid var(--border-card)'
+    }
+  }, children)), caption && /*#__PURE__*/React.createElement("figcaption", {
+    style: {
+      fontSize: 12.5,
+      color: 'var(--muted)',
+      marginTop: 8
+    }
+  }, caption));
+}
+function ProductPage({
+  cfg
+}) {
+  const {
+    Button,
+    Chip,
+    SectionHeading,
+    MetricCard,
+    Accordion
+  } = DS;
+  return /*#__PURE__*/React.createElement(Page, {
+    active: "products"
+  }, /*#__PURE__*/React.createElement("section", {
+    style: {
+      background: 'var(--navy)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "r-band",
+    style: {
+      ...wrap,
+      padding: '72px 20px 64px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      marginBottom: 22
+    }
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "index.html#products",
+    style: {
+      color: 'var(--grey)'
+    }
+  }, "Products"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'var(--muted)'
+    }
+  }, " / ", cfg.name)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 16,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontSize: 'var(--fs-h1)',
+      color: 'var(--paper)'
+    }
+  }, cfg.name), /*#__PURE__*/React.createElement(Chip, {
+    status: cfg.status,
+    style: cfg.status === 'available' ? {
+      border: '1.5px solid rgba(255,255,255,.45)'
+    } : {
+      background: 'rgba(255,255,255,.06)'
+    }
+  })), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 'var(--fs-lead)',
+      color: 'var(--grey)',
+      margin: '14px 0 10px',
+      maxWidth: '44ch'
+    }
+  }, cfg.descriptor), /*#__PURE__*/React.createElement(Chip, null, cfg.industry), /*#__PURE__*/React.createElement("div", {
+    className: "r-cta-row",
+    style: {
+      marginTop: 28,
+      display: 'flex',
+      gap: 12,
+      alignItems: 'center',
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    size: "lg",
+    href: "contact.html"
+  }, cfg.cta), cfg.ctaNote && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13.5,
+      color: 'var(--grey)',
+      maxWidth: '38ch'
+    }
+  }, cfg.ctaNote)), cfg.hero && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 44,
+      marginBottom: -140
+    }
+  }, cfg.hero))), cfg.hero && /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 150
+    }
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "The problem",
+    title: cfg.problemTitle
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-3",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      gap: 20,
+      marginTop: 32
+    }
+  }, cfg.problems.map(p => /*#__PURE__*/React.createElement("div", {
+    key: p,
+    style: {
+      background: 'var(--teal-tint)',
+      borderRadius: 'var(--r-card)',
+      padding: '20px 22px',
+      fontSize: 16,
+      fontWeight: 600,
+      color: 'var(--teal-deep)',
+      lineHeight: 1.45
+    }
+  }, p)))), /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "What it does",
+    title: cfg.featuresTitle
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gap: 56,
+      marginTop: 44
+    }
+  }, cfg.features.map((f, i) => /*#__PURE__*/React.createElement("div", {
+    key: f.t,
+    className: "r-feat",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1.2fr',
+      gap: 48,
+      alignItems: 'center',
+      direction: i % 2 ? 'rtl' : 'ltr'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      direction: 'ltr'
+    }
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontSize: 'var(--fs-h3)'
+    }
+  }, f.t), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 16,
+      color: 'var(--muted)',
+      lineHeight: 1.6,
+      margin: '10px 0 0',
+      maxWidth: '40ch'
+    }
+  }, f.d)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      direction: 'ltr'
+    }
+  }, f.visual))))), cfg.steps && /*#__PURE__*/React.createElement("section", {
+    style: {
+      background: 'var(--teal-tint)',
+      marginTop: 88
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "r-band",
+    style: {
+      ...wrap,
+      padding: '72px 20px'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: cfg.stepsEyebrow || 'See it work',
+    title: cfg.stepsTitle
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-4",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: `repeat(${cfg.steps.length},1fr)`,
+      gap: 20,
+      marginTop: 36
+    }
+  }, cfg.steps.map((s, i) => /*#__PURE__*/React.createElement("div", {
+    key: s.t,
+    style: {
+      background: '#fff',
+      border: '1px solid var(--border-card)',
+      borderRadius: 'var(--r-card)',
+      padding: '20px 22px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 30,
+      height: 30,
+      borderRadius: 99,
+      background: 'var(--navy)',
+      color: '#fff',
+      fontWeight: 600,
+      fontSize: 14,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: 12
+    }
+  }, i + 1), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 15.5,
+      fontWeight: 600,
+      color: 'var(--navy)'
+    }
+  }, s.t), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      color: 'var(--muted)',
+      lineHeight: 1.55,
+      marginTop: 6
+    }
+  }, s.d)))))), cfg.outcomes && /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "Outcomes",
+    title: cfg.outcomesTitle
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-3",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      gap: 20,
+      marginTop: 32
+    }
+  }, cfg.outcomes.map(o => /*#__PURE__*/React.createElement(MetricCard, {
+    key: o.label,
+    value: o.value,
+    unit: o.unit,
+    label: o.label,
+    accent: cfg.accent
+  })))), /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "Who it's for",
+    title: cfg.whoTitle || 'Built for'
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-3",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: `repeat(${cfg.who.length},1fr)`,
+      gap: 20,
+      marginTop: 32
+    }
+  }, cfg.who.map(w => /*#__PURE__*/React.createElement("div", {
+    key: w.t,
+    style: {
+      border: '1px solid var(--border-card)',
+      borderRadius: 'var(--r-card)',
+      padding: '22px 24px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 16,
+      fontWeight: 600,
+      color: 'var(--navy)'
+    }
+  }, w.t), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14.5,
+      color: 'var(--muted)',
+      lineHeight: 1.55,
+      marginTop: 6
+    }
+  }, w.d))))), cfg.allFeatures && /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "Everything included",
+    title: cfg.allFeaturesTitle || 'Full feature list'
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "r-3",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      gap: 20,
+      marginTop: 32
+    }
+  }, cfg.allFeatures.map(g => /*#__PURE__*/React.createElement("div", {
+    key: g.t,
+    style: {
+      border: '1px solid var(--border-card)',
+      borderRadius: 'var(--r-card)',
+      padding: '22px 24px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 16,
+      fontWeight: 600,
+      color: 'var(--navy)'
+    }
+  }, g.t), /*#__PURE__*/React.createElement("ul", {
+    style: {
+      margin: '10px 0 0',
+      padding: '0 0 0 18px',
+      fontSize: 14.5,
+      color: 'var(--muted)',
+      lineHeight: 1.7
+    }
+  }, g.items.map(x => /*#__PURE__*/React.createElement("li", {
+    key: x
+  }, x))))))), cfg.integrations && /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '72px 20px 0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "r-wrapchips",
+    style: {
+      display: 'flex',
+      gap: 28,
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      borderTop: '1px solid var(--border-card)',
+      paddingTop: 28
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12,
+      fontWeight: 600,
+      letterSpacing: '0.08em',
+      textTransform: 'uppercase',
+      color: 'var(--muted)'
+    }
+  }, "Connects to"), cfg.integrations.map(n => /*#__PURE__*/React.createElement("span", {
+    key: n,
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: 15,
+      color: 'var(--ink)'
+    }
+  }, n)))), cfg.faq && /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px 0',
+      maxWidth: 820
+    }
+  }, /*#__PURE__*/React.createElement(SectionHeading, {
+    eyebrow: "FAQ",
+    title: "Common questions"
+  }), /*#__PURE__*/React.createElement(Accordion, {
+    items: cfg.faq,
+    style: {
+      marginTop: 28
+    }
+  })), /*#__PURE__*/React.createElement("section", {
+    className: "r-sec",
+    style: {
+      ...wrap,
+      padding: '88px 20px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--navy)',
+      borderRadius: 'var(--r-card)',
+      padding: '56px 24px',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontSize: 'var(--fs-h2)',
+      color: 'var(--paper)'
+    }
+  }, cfg.ctaBand), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 24
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    size: "lg",
+    href: "contact.html"
+  }, cfg.cta)))), /*#__PURE__*/React.createElement("section", {
+    style: {
+      background: 'var(--teal-tint)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...wrap,
+      padding: '26px 20px',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 16,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 16,
+      color: 'var(--teal-deep)'
+    }
+  }, cfg.exit), /*#__PURE__*/React.createElement("a", {
+    href: "services.html",
+    style: {
+      fontWeight: 600,
+      fontSize: 15
+    }
+  }, "Work with us →"))));
+}
+Object.assign(window, {
+  SITE,
+  NAV_PRODUCTS,
+  FOOTER_LINKS,
+  wrap,
+  Page,
+  Frame,
+  Phone,
+  ProductPage
+});})();</script>
+<script>(function(){const {
+  Button,
+  Chip,
+  SectionHeading,
+  MetricCard,
+  Accordion,
+  ProductCard,
+  TextField,
+  SelectField,
+  Logo
+} = window.CuebitDesignSystem_54f66c;
+const {
+  Page,
+  Frame,
+  Phone,
+  ProductPage,
+  wrap
+} = window;
+const cfg = {
+  name: 'Wattline',
+  status: 'early',
+  accent: 'var(--accent-wattline)',
+  descriptor: 'AI-powered energy analytics for manufacturing plants.',
+  industry: 'Manufacturing & process plants',
+  cta: 'Request a pilot',
+  ctaNote: 'Early access means direct access to the team, pilot pricing locked, and a say in the roadmap.',
+  hero: /*#__PURE__*/React.createElement(Frame, {
+    src: "assets/shots/wattline-hero.png",
+    alt: "Wattline dashboard: monthly energy, cost, peak demand and where the energy goes"
+  }),
+  problemTitle: 'Metered, but not informed',
+  problems: ['Meters everywhere, answers nowhere', 'Monthly spreadsheet reconciliation', 'Demand charges nobody can trace'],
+  featuresTitle: 'From registers to decisions',
+  features: [{
+    t: 'Specific energy, per machine',
+    d: 'SEC per machine, shift and product — identical machines benchmarked against their best twin.',
+    visual: /*#__PURE__*/React.createElement(Frame, {
+      src: "assets/shots/wattline-sec.png",
+      alt: "SEC benchmarking of identical machines"
+    })
+  }, {
+    t: 'Demand and power factor',
+    d: 'See the 5-minute demand profile that sets 15% of your bill, and the feeders exposed to penalty.',
+    visual: /*#__PURE__*/React.createElement(Frame, {
+      src: "assets/shots/wattline-demand.png",
+      alt: "Plant demand profile vs billed peak, 24h"
+    })
+  }, {
+    t: 'Energy joined to production',
+    d: 'Standby load, scrap energy and cost-to-serve per SKU — energy as a business number.',
+    visual: /*#__PURE__*/React.createElement(Frame, {
+      src: "assets/shots/wattline-cts.png",
+      alt: "Energy cost-to-serve by customer, tariff-weighted"
+    })
+  }, {
+    t: 'Live anomaly alerting',
+    d: 'Threshold and baseline-deviation alerts stream from the meters you already own.',
+    visual: /*#__PURE__*/React.createElement(Frame, {
+      src: "assets/shots/wattline-alerts.png",
+      alt: "Anomaly and threshold alert feed"
+    })
+  }],
+  stepsTitle: 'A pilot on your existing meters',
+  steps: [{
+    t: 'Connect',
+    d: 'Read your Schneider PME / historian directly.'
+  }, {
+    t: 'Reconcile',
+    d: 'Meter totals proven against the utility bill.'
+  }, {
+    t: 'Benchmark',
+    d: 'SEC, demand and PF baselines per machine.'
+  }, {
+    t: 'Act',
+    d: 'Costed findings, live alerts, monthly review.'
+  }],
+  outcomesTitle: 'From a manufacturing plant in Sri Lanka',
+  outcomes: [{
+    value: '35',
+    unit: '%',
+    label: 'of plant load was compressed air — almost entirely leaks off-shift'
+  }, {
+    value: '15',
+    unit: '%',
+    label: 'of the bill was pure peak-demand charge, fully traceable at 5-minute resolution'
+  }, {
+    value: '29',
+    label: 'live meters, each logging ~21 electrical quantities'
+  }],
+  who: [{
+    t: 'Plant managers',
+    d: 'Optimisation effort follows the load, not intuition.'
+  }, {
+    t: 'Finance',
+    d: 'Energy cost-to-serve per SKU and per customer.'
+  }, {
+    t: 'Maintenance',
+    d: 'Early-failure signals from the meter alone — no new sensors.'
+  }],
+  integrations: ['Schneider PME / PowerLogic', 'SQL Server historians', 'Modbus'],
+  faq: [{
+    q: 'Do we need to buy hardware or devices?',
+    a: 'No. Wattline reads the metering data you already have'
+  }, {
+    q: 'What does early access mean?',
+    a: 'Direct access to the engineering team, pricing locked for the pilot period, and influence on the roadmap.'
+  }, {
+    q: 'Whose numbers are these?',
+    a: 'A PET bottling plant in Sri Lanka, October 2025 billing period. Client named with permission only.'
+  }],
+  ctaBand: 'Find the savings hiding in your plant.',
+  exit: 'We built this for manufacturers. We can build one for your industry.'
+};
+ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(ProductPage, {
+  cfg: cfg
+}));})();</script>
+<script src="https://dq66add4motv5.cloudfront.net/embed.js" async data-api="https://dq66add4motv5.cloudfront.net" data-binding="5850bf71-f67a-425a-b3d9-b4cc37c23222"></script>
+<script>/* Cuebit chatbot: any "talk to us / contact us / enquiry" link or button opens the chat window. */
+(function(){
+  var RX=/talk to us|contact us|get in touch|book a demo|request a pilot|enquir|inquir|launch partner/i;
+  function openChat(){
+    var host=document.getElementById('aiap-widget'); if(!host) return false;
+    var r=host.shadowRoot||host;
+    if(r.querySelector('.open')) return true;
+    var b=r.querySelector('.dock .btn')||r.querySelector('button[aria-label="Open chat"]');
+    if(!b) return false; b.click(); return true;
+  }
+  function isContactAction(el){
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(RX.test(t)) return true;
+    var h=el.getAttribute('href')||'';
+    return /(^|\/)contact\.html(#.*)?$/.test(h) && !/^contact$/i.test(t);
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('a,button'):null;
+    if(!el||el.hasAttribute('data-no-chat')) return;
+    if(!isContactAction(el)) return;
+    if(openChat()){e.preventDefault();e.stopPropagation();}
+  },true);
+  window.cuebitOpenChat=openChat;
+})();
+</script>
+</body></html>
